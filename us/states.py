@@ -93,6 +93,7 @@ def lookup(
 
       * two digits will search for FIPS code
       * two letters will search for state abbreviation
+      * Washington DC and D.C. variants will match the District of Columbia
       * anything else will try to match the metaphone of state names
 
     Metaphone is used to allow for incorrect, but phonetically accurate,
@@ -122,6 +123,9 @@ def lookup(
     if field is None:
         if FIPS_RE.match(val):
             field = "fips"
+        elif re.fullmatch(r"(?:Washington,?\s+)?D\.?\s*C\.?", val, re.IGNORECASE):
+            val = "DC"
+            field = "abbr"
         elif ABBR_RE.match(val):
             val = val.upper()
             field = "abbr"
