@@ -364,3 +364,11 @@ def test_county_fips_prefixed_by_state():
             assert county.fips.startswith(state.fips), (
                 f"{state.abbr}: county {county.name} fips {county.fips} not prefixed by state fips {state.fips}"
             )
+
+
+@pytest.mark.parametrize("name", ["Washington D.C.", "Washington, DC", "washington d.c.", "D.C."])
+def test_dc_aliases(name):
+    assert us.states.lookup(name, use_cache=False) is us.states.DC
+    assert us.states.lookup(name) is us.states.DC
+    assert us.states.lookup(name, field="name") is None
+    assert us.states.lookup("Washington") is us.states.WA
