@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -21,7 +21,8 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14"
 ]
-license = { file = "LICENSE"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 
 dependencies = ['jellyfish']
 
